@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ft-bg: 216 58% 6%;
+    --ft-bg2: 216 41% 8%;
+    --ft-bg3: 216 36% 12%;
+    --ft-card: 218 45% 10%;
+    --ft-cyan: 189 100% 50%;
+    --ft-red: 346 100% 59%;
+    --ft-green: 157 100% 50%;
+    --ft-amber: 43 100% 50%;
+    --ft-purple: 272 100% 69%;
+    --ft-muted: 213 28% 39%;
+    --ft-text: 214 42% 86%;
+    --ft-white: 0 0% 100%;
+    --ft-border: 189 100% 45%;
+
+    --background: 216 58% 6%;
+    --foreground: 214 42% 86%;
+    --card: 218 45% 10%;
+    --card-foreground: 214 42% 86%;
+    --popover: 216 41% 8%;
+    --popover-foreground: 214 42% 86%;
+    --primary: 189 100% 50%;
+    --primary-foreground: 216 58% 6%;
+    --secondary: 216 41% 8%;
+    --secondary-foreground: 214 42% 86%;
+    --muted: 213 28% 39%;
+    --muted-foreground: 213 28% 39%;
+    --accent: 216 36% 12%;
+    --accent-foreground: 214 42% 86%;
+    --destructive: 346 100% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 189 100% 45% / 0.15;
+    --input: 189 100% 45% / 0.15;
+    --ring: 189 100% 50%;
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom scrollbar */
+.ft-scrollbar::-webkit-scrollbar { width: 3px; }
+.ft-scrollbar::-webkit-scrollbar-thumb { background: hsl(var(--ft-muted)); }
+
+/* Animations */
+@keyframes pulse-g {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(var(--ft-green) / 0.4); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-pulse-g {
+  animation: pulse-g 1.2s infinite;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 0.3s ease;
+}
